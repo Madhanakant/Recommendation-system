@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="burger" aria-label="Open menu">☰</button>
+  <strong>HRS</strong>
+  <button class="topbar-cart" data-go="cart" aria-label="Open cart">🛒 <span id="topCartCount" class="cart-badge">0</span></button>
+</header>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="logo">✓</span><div><b>HRS</b><small>Real prices in ₹ · Honest scores.</small></div></div>
+  <nav id="nav"></nav>
+  <p class="sim-note">All prices are realistic Indian market estimates (₹). Ratings in this demo are simulated sample data.</p>
+</aside>
+<main>
+  <section id="overview" class="page"></section>
+  <section id="discover" class="page">
+    <h1>Discover Products</h1>
+    <p class="lead">Enter the product you want, set your budget, and optionally customize your preferences to get honest, tailored recommendations in ₹.</p>
+
+    <form id="liveForm" class="discover-stack" novalidate>
+      <!-- 1. Separate Product Name Input -->
+      <div class="card search-card">
+        <label class="search-main-label" for="lName">What product are you looking for? <span class="req-star">*</span></label>
+        <div class="search-name-row">
+          <input id="lName" type="text" placeholder="Enter product name (e.g. Laptop, iPhone, Headphones, Shoes)" autocomplete="off">
+          <button class="btn primary big" type="submit" id="lTopSearchBtn">🔎 Search Products</button>
+        </div>
+        <p class="discover-hint" id="lDetectedCat">Type a product name above — relevant brands and specifications below will adapt automatically.</p>
+      </div>
+
+      <!-- 2. Separate Product Preference Section -->
+      <div class="card pref-section">
+        <div class="pref-head">
+          <div>
+            <h2>Customize Your Preferences</h2>
+            <p class="lead" style="margin:2px 0 0">Select your preferences to get recommendations that suit your needs.</p>
+          </div>
+          <button class="btn" type="button" id="lReset">Reset Preferences</button>
+        </div>
+
+        <div class="pref-grid">
+          <!-- A. Maximum Budget (Required, only typable field) -->
+          <div class="pref-box pref-budget">
+            <label for="lBudget">What is your maximum budget? <span class="req-star">*</span></label>
+            <div class="inr-input-wrap">
+              <span class="inr-prefix">₹</span>
+              <input id="lBudget" type="number" min="1" step="1" placeholder="e.g. 50000" required>
+            </div>
+            <small class="pref-note">Required. Enter your maximum budget in Indian Rupees (₹).</small>
+            <label class="check" style="margin-top:8px"><input type="checkbox" id="lOver"> Also show products over budget</label>
+          </div>
+
+          <!-- C. Minimum Customer Rating (Optional) -->
+          <div class="pref-box">
+            <label for="lRate">Minimum Customer Rating <span class="opt-tag">(Optional)</span></label>
+            <select id="lRate">
+              <option value="0">Any Rating</option>
+              <option value="3">3.0+ ★</option>
+              <option value="3.5">3.5+ ★</option>
+              <option value="4">4.0+ ★</option>
+              <option value="4.5">4.5+ ★</option>
+            </select>
+            <small class="pref-note">Skip to include all ratings.</small>
+          </div>
+
+          <!-- D. Product Quality (Optional) -->
+          <div class="pref-box">
+            <label for="lQuality">Product Quality <span class="opt-tag">(Optional)</span></label>
+            <select id="lQuality">
+              <option value="any">Any Quality</option>
+              <option value="basic">Basic (Entry-level)</option>
+              <option value="good">Good (Reliable everyday)</option>
+              <option value="premium">Premium (High-grade)</option>
+              <option value="best">Best Available (Top-tier)</option>
+            </select>
+            <small class="pref-note">Filter by build &amp; specification quality tier.</small>
+          </div>
+
+          <!-- B. Preferred Brand (Optional, multi-select chips) -->
+          <div class="pref-box pref-wide">
+            <div class="pref-box-head">
+              <label>Preferred Brand <span class="opt-tag">(Optional · Select multiple)</span></label>
+              <small id="lBrandHint" class="pref-note"></small>
+            </div>
+            <div id="lBrandChips" class="chips"></div>
+          </div>
+
+          <!-- E. Additional Product Specifications (Dynamic) -->
+          <div class="pref-box pref-wide" id="lDynSpecWrap">
+            <div class="pref-box-head">
+              <label>Additional Product Specifications <span class="opt-tag">(Optional · Updates by product)</span></label>
+              <small id="lSpecHint" class="pref-note"></small>
+            </div>
+            <div id="lDynSpecs" class="dyn-spec-groups"></div>
+          </div>
+        </div>
+
+        <div class="pref-footer">
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+            <label class="check"><input type="checkbox" id="lReq"> Strictly require all selected specifications</label>
+            <label class="check"><input type="checkbox" id="lOnline"> Also search online DummyJSON catalogue (₹)</label>
+          </div>
+          <div class="pref-actions">
+            <button class="btn" type="button" id="lReset2">Reset Preferences</button>
+            <button class="btn primary big" type="submit" id="lFindBtn">Find My Best Products</button>
+          </div>
+        </div>
+        <p id="lMsg" class="msg" role="alert" style="margin-top:10px"></p>
+      </div>
+    </form>
+  </section>
+  <section id="recommendations" class="page">
+    <h1>Recommendations</h1><p class="lead" id="recSummary"></p>
+    <div id="liveBox"></div>
+    <div class="toolbar card">
+      <input id="rSearch" placeholder="Search within results">
+      <select id="rCat"><option value="all">All categories</option><option>Product</option><option>Place</option><option>Service</option></select>
+      <select id="rEv"><option value="all">Any evidence</option><option>Strong Evidence</option><option>Moderate Evidence</option><option>Limited Evidence</option><option>No Rating Data</option></select>
+      <select id="rSort"><option value="honest">Sort: honest score</option><option value="price">Sort: price low to high</option><option value="priceDesc">Sort: price high to low</option><option value="relevance">Sort: relevance</option></select>
+      <label class="check"><input type="checkbox" id="rGem"> Hidden gems only</label>
+    </div>
+    <div id="recGrid" class="grid"></div>
+  </section>
+  <section id="cart" class="page">
+    <h1>My Cart & Orders</h1>
+    <div class="tabs"><button class="tab on" data-ctab="cart">Shopping Cart (<span id="cartTabCount">0</span>)</button><button class="tab" data-ctab="orders">My Orders (<span id="ordersTabCount">0</span>)</button></div>
+    <div id="cartView"></div>
+    <div id="ordersView" hidden></div>
+  </section>
+  <section id="compare" class="page">
+    <h1>Compare</h1>
+    <div class="tabs"><button class="tab on" data-tab="bias">Popularity vs honest ranking</button><button class="tab" data-tab="items">Compare items</button></div>
+    <div id="tabBias"></div>
+    <div id="tabItems" hidden></div>
+  </section>
+  <section id="saved" class="page"><h1>Saved items</h1><div id="savedGrid" class="grid"></div></section>
+  <section id="trust-lab" class="page"></section>
+  <section id="how" class="page"></section>
+  <section id="feedback" class="page"><h1>Feedback</h1><p class="lead">Your votes nudge relevance for items sharing the same features. Clicks and popularity never count.</p><div id="fbBody"></div></section>
+</main>
+<div id="modal" class="modal" hidden><div class="modal-box" id="modalBox"></div></div>
+<div id="checkoutModal" class="modal" hidden><div class="modal-box modal-wide" id="checkoutBox"></div></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="products.js"></script>
+<script src="trust-lab.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
