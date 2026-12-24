@@ -1,0 +1,67 @@
+# Honest Recommendation System
+
+A product recommendation prototype designed to rank products by how well they match a shopper's needs, rather than relying only on popularity or the number of ratings.
+
+## Problem
+Popular products are not always the best fit for every shopper. New or less-reviewed products can also be overlooked when ranking systems depend heavily on popularity.
+
+## Proposed Approach
+The application calculates an explainable score using multiple factors:
+- **Relevance:** how well product details match the shopper's search, category and selected preferences
+- **Quality:** product quality indicators and available rating evidence
+- **Value:** price fit, budget and relative value
+- **Confidence:** completeness of product information and available evidence
+
+The weighted score is used to rank products and provide reasons for recommendations. Products with limited rating data can still be considered using their available specifications, features and price, while the interface indicates the strength of the evidence.
+
+## Features
+- Product browsing and search
+- Preference-based filtering by category, budget and features
+- Explainable recommendation scores
+- Comparison between popularity-based and honest ranking
+- Evidence-level labels for rating availability
+- Hidden-gem discovery for relevant, good-value products with fewer ratings
+- Saved products, cart, orders and feedback
+- Trust Lab section for exploring recommendation evidence
+
+## Tech Stack
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Browser localStorage
+
+## Run Locally
+The current repository is a static front-end application.
+
+```bash
+git clone https://github.com/Madhanakant/Recommendation-system.git
+cd Recommendation-system
+npx serve .
+```
+
+Open the local URL provided by the server. You can also open `index.html` directly for basic use; a local server is recommended for consistent browser behaviour.
+
+## Main Files
+- `index.html` — application layout and page sections
+- `style.css` — interface styling
+- `script.js` — filtering, scoring, ranking, cart and application logic
+- `products.js` — product data
+- `trust-lab.js` — Trust Lab interface and logic
+
+## Scoring Concept
+The current implementation combines four components with configurable weights:
+- Relevance: 40%
+- Quality: 25%
+- Value: 20%
+- Confidence: 15%
+
+These are prototype scoring rules, not independently validated measures of real-world product quality. The included product and rating data should be treated as demonstration data.
+
+## Limitations and Future Work
+- Product information and rating evidence need trusted, real data sources for production use.
+- Browser localStorage is local to a browser and is not a shared user database.
+- A production system would need a backend, authentication, data validation and a reliable product catalogue.
+- Future work could include user accounts, real review verification and recommendation evaluation with user studies.
+
+---
+Developed by Madhanakant.
